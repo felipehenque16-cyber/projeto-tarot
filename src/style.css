@@ -293,3 +293,29 @@
 .lume-catalog a:focus-visible,.lume-faq summary:focus-visible,.lume-question select:focus-visible,.lume-change-reading:focus-visible{outline:2px solid #694357;outline-offset:3px}
 @media(max-width:950px){.lume-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:570px){.lume-catalog-heading{display:block}.lume-catalog-heading>p{margin-top:12px}.lume-catalog-grid{grid-template-columns:1fr}.lume-reading-card{min-height:0}.lume-catalog h2 br{display:none}}
+
+.lume-extras{max-width:1280px;margin:auto;padding:0 clamp(24px,6vw,84px) clamp(42px,6vw,83px);color:#332833}
+.lume-extras h2,.lume-year h2{font:500 clamp(32px,4.5vw,53px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-.035em;margin:0 0 16px}
+.lume-extras-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lume-extras .lume-reading-card{min-height:172px}
+.lume-extras a:focus-visible,.lume-year :focus-visible,.lume-constellation-guide summary:focus-visible{outline:2px solid #895566;outline-offset:3px}
+.lume-constellation-guide{max-width:620px;margin:18px auto;border:1px solid #9bad9e;border-radius:4px;padding:0 14px;color:inherit}
+.lume-constellation-guide summary,.lume-year-intro summary{cursor:pointer;padding:12px 0;min-height:44px;font-size:14px;font-weight:700}
+.lume-constellation-guide p{color:inherit;font-size:14px;line-height:1.6;margin:0 0 13px}
+.lume-year{display:grid;grid-template-columns:1fr 1.28fr;gap:clamp(24px,6vw,80px);margin:auto;padding:clamp(42px,6vw,83px) max(clamp(24px,6vw,84px),calc((100% - 1112px)/2));background:#eee4df;color:#332833}
+.lume-year .lume-label{color:#764739;margin-bottom:15px}
+.lume-year-intro>p:not(.lume-label),.lume-year-intro details p{font-size:15px;line-height:1.55;color:#55474e}
+.lume-year-intro details{border-top:1px solid #c5afb5}
+.lume-year-panel{background:#fbf7ef;border:1px solid #c5afb5;padding:clamp(15px,3vw,30px)}
+.lume-year-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:15px}
+.lume-year-fields label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:13px;font-weight:700;min-width:0}
+.lume-year-fields :is(input,select){width:100%;min-height:44px;border:1px solid #b1909c;font:inherit;color:#332833;background:#fffdf7;border-radius:0;padding:8px}
+.lume-year button{min-height:44px;background:#4a324a;border-color:#4a324a;font-size:14px}
+.lume-year button:hover{background:#613e5b}
+.lume-year-error{color:#8b2835;font-size:14px}
+.lume-year-result{border-left:2px solid #9a6c7f;margin:18px 0 0;padding:12px 14px;background:#f1e7e4}
+.lume-year-result p{font-size:14px;line-height:1.5;margin:0 0 7px}
+.lume-year-result h3{font:500 27px 'Playfair Display',Georgia,serif;margin:4px 0 8px}
+.lume-year-result .lume-year-equation,.lume-year-panel .lume-year-note{font-size:12px;line-height:1.55;color:#654e5c;margin:12px 0 0}
+@media(max-width:830px){.lume-year{grid-template-columns:1fr}}
+@media(max-width:480px){.lume-year-fields,.lume-extras-grid{grid-template-columns:1fr}}

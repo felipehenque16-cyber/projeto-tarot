@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { minorCards } from './minorArcana.js';
 import TarotArtwork from './TarotArtwork.jsx';
+import PersonalYear from './PersonalYear.jsx';
 import lumeCover from './lume-cover.svg';
 import { readings, questions, dailyCard, shuffledCards } from './readings.js';
 import { ArrowDown, ArrowRight, RotateCcw, Leaf, Menu, X } from 'lucide-react';
@@ -137,7 +138,7 @@ function App() {
         <button type="button" className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} onKeyDown={event=>{if(event.key==='Escape')setMenuOpen(false)}} aria-label={menuOpen?'Fechar menu':'Abrir menu'} aria-expanded={menuOpen} aria-controls="lume-nav-links">{menuOpen?<X/>:<Menu/>}</button>
         <nav id="lume-nav-links" aria-label="Navegação principal" className={menuOpen?'nav-links open':'nav-links'} onKeyDown={event=>{if(event.key==='Escape'&&menuOpen){setMenuOpen(false);document.querySelector('.lume-nav .menu-toggle')?.focus()}}}>
           <a href="#leituras" onClick={()=>setMenuOpen(false)}>Leituras</a>
-          <a href="#constelacao" onClick={()=>setMenuOpen(false)}>Constelação</a>
+          <a href="#experiencias" onClick={()=>setMenuOpen(false)}>Além das cartas</a>
           <a className="nav-cta" href="#leituras" onClick={()=>setMenuOpen(false)}>Fazer uma tiragem <ArrowRight size={16} aria-hidden="true"/></a>
         </nav>
       </div>
@@ -179,6 +180,14 @@ function App() {
         </div>
       </section>
 
+      <section className="lume-extras" id="experiencias" aria-labelledby="lume-extras-title">
+        <h2 id="lume-extras-title">Além das cartas</h2>
+        <div className="lume-extras-grid">
+          <a className="lume-reading-card" href="#constelacao"><span className="lume-reading-icon" aria-hidden="true">✧</span><h3>Constelação Familiar</h3><p>Monte um mapa simbólico dos vínculos que você quer observar.</p><span className="lume-reading-action">Explorar vínculos <ArrowRight size={16} aria-hidden="true"/></span></a>
+          <a className="lume-reading-card" href="#numero-do-ano"><span className="lume-reading-icon" aria-hidden="true">✺</span><h3>Número do Ano</h3><p>Calcule seu Ano Pessoal e encontre uma pergunta para refletir.</p><span className="lume-reading-action">Calcular meu ano <ArrowRight size={16} aria-hidden="true"/></span></a>
+        </div>
+      </section>
+
       <section className="lume-about" id="sobre" aria-labelledby="lume-about-title">
         <div className="lume-about-lead">
           <p className="lume-label"><span aria-hidden="true"/> O espaço</p>
@@ -197,10 +206,14 @@ function App() {
 
       <section className="constellation-section" id="constelacao">
         <div className="constellation-heading">
-          <div className="section-kicker light">UM OLHAR PARA OS SEUS VÍNCULOS <span>✳</span></div>
+          <div className="section-kicker light">CONSTELAÇÃO FAMILIAR <span>✳</span></div>
           <h2>Nossa história também vive nos <em>laços que construímos.</em></h2>
-          <p>Uma experiência de reflexão sobre relações importantes da sua vida. Informe seus dados e escolha os vínculos que deseja explorar — juntos, em uma única leitura.</p>
+          <p>Escolha os vínculos que você quer explorar e veja como eles aparecem num mapa simbólico. A proposta é refletir sobre a sua experiência, não interpretar ou diagnosticar a sua família.</p>
         </div>
+        <details className="lume-constellation-guide">
+          <summary>O que vou encontrar nessa experiência?</summary>
+          <p>Você escolhe os vínculos que quer observar e recebe perguntas sobre cuidado, diálogo e limites. O mapa usa apenas os nomes ou apelidos que você digitar. Ele não mede proximidade, não atribui culpa e não substitui acompanhamento psicológico.</p>
+        </details>
         <div className="constellation-panel constellation-form-panel">
           <div className="constellation-form-intro">
             <span className="constellation-form-symbol">✳</span>
@@ -208,7 +221,7 @@ function App() {
           </div>
           <div className="constellation-fields">
             <label className="constellation-field"><span>SEU NOME</span><input type="text" value={constellationName} onChange={event=>{setConstellationName(event.target.value);setConstellationResult(false)}} placeholder="Como gostaria de ser chamado(a)?" maxLength="80" /></label>
-            <label className="constellation-field"><span>SUA DATA DE NASCIMENTO</span><input type="date" value={constellationBirthDate} onChange={event=>{setConstellationBirthDate(event.target.value);setConstellationResult(false)}} max={new Date().toISOString().slice(0,10)} /></label>
+            <label className="constellation-field"><span>SUA DATA DE NASCIMENTO (OPCIONAL)</span><input type="date" value={constellationBirthDate} onChange={event=>{setConstellationBirthDate(event.target.value);setConstellationResult(false)}} max={new Date().toISOString().slice(0,10)} /></label>
           </div>
           <div className="constellation-label relation-label">QUAIS VÍNCULOS VOCÊ DESEJA EXPLORAR?</div>
           <div className="constellation-relation-options">
@@ -230,12 +243,12 @@ function App() {
           </div>}
           <div className="constellation-submit-row">
             <p>Você pode selecionar um, dois ou os três vínculos.</p>
-            <button className="primary-button" type="button" disabled={!constellationName.trim() || !constellationBirthDate || constellationRelations.length===0 || constellationRelations.some(relation=>!constellationRelationNames[relation]?.trim())} onClick={()=>setConstellationResult(true)}>Explorar meus vínculos <ArrowRight size={16}/></button>
+            <button className="primary-button" type="button" disabled={!constellationName.trim() || constellationRelations.length===0 || constellationRelations.some(relation=>!constellationRelationNames[relation]?.trim())} onClick={()=>setConstellationResult(true)}>Explorar meus vínculos <ArrowRight size={16}/></button>
           </div>
           {constellationResult&&<div className="constellation-reading" aria-live="polite">
             <div className="constellation-reading-top"><span>LEITURA REFLEXIVA INTEGRADA</span><span>✳</span></div>
             <h3>Um olhar para a sua história, {constellationName.trim().split(' ')[0]}.</h3>
-            <p className="constellation-reading-meta">Nascimento: {new Date(constellationBirthDate + 'T12:00:00').toLocaleDateString('pt-BR')} · Vínculos escolhidos: {constellationRelations.length}</p>
+            <p className="constellation-reading-meta">{constellationBirthDate&&<>Nascimento: {new Date(constellationBirthDate + 'T12:00:00').toLocaleDateString('pt-BR')} · </>}Vínculos escolhidos: {constellationRelations.length}</p>
             <p className="constellation-reading-opening">Cada vínculo faz parte de uma história maior: a sua. Não é necessário encontrar uma resposta única ou definir alguém como responsável por tudo o que você viveu. O convite é observar o que essas relações significam para você hoje.</p>
             <div className="constellation-family-map">
               <div className="constellation-map-heading"><span>MAPA SIMBÓLICO DOS VÍNCULOS</span><p>Uma representação dos laços que você escolheu observar.</p></div>
@@ -333,6 +346,8 @@ function App() {
           <p className="result-disclaimer">Esta leitura é um exercício simbólico de autoconhecimento. Use sua própria percepção para construir seus caminhos.</p>
         </div>}
       </section>
+
+      <PersonalYear/>
 
       <section className="lume-faq" id="perguntas" aria-labelledby="lume-faq-title">
         <p className="lume-label"><span aria-hidden="true"/> Antes de escolher</p>
