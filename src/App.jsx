@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { minorCards } from './minorArcana.js';
 import TarotArtwork from './TarotArtwork.jsx';
-import { ArrowDown, ArrowRight, RotateCcw, Sparkles, Sun, MoonStar, Leaf, Menu, X } from 'lucide-react';
+import lumeCover from './lume-cover.svg';
+import { ArrowDown, ArrowRight, RotateCcw, Leaf, Menu, X } from 'lucide-react';
 
 const cards = [
   {name:'O Louco',number:'0',symbol:'✳',keyword:'O primeiro passo',theme:'começos',meaning:'Existe uma parte sua que já está pronta para experimentar o novo. O Louco fala sobre dar espaço à curiosidade, mesmo sem ter todas as respostas. Nem todo caminho precisa estar desenhado antes de você começar.',reflection:'O que você faria hoje se não precisasse ter certeza do resultado?',advice:'Dê um passo pequeno, mas verdadeiro. Confie mais na experiência do que na necessidade de controlar cada detalhe.'},
@@ -104,46 +105,51 @@ function App() {
   };
 
   return <div className="site-shell">
-    <div className="announcement"><span className="announcement-dot"/> UM ESPAÇO PARA SE ESCUTAR <span className="announcement-star">✳</span> SEM PRESSA, SEM RESPOSTAS PRONTAS</div>
-    <header className="nav-wrap">
-      <a className="brand" href="#inicio" aria-label="Lume, início"><span className="brand-mark">l.</span><span>lume<small>tarot & autoconhecimento</small></span></a>
-      <button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Abrir menu">{menuOpen?<X/>:<Menu/>}</button>
-      <nav className={menuOpen?'nav-links open':'nav-links'}>
-        <a href="#sobre" onClick={()=>setMenuOpen(false)}>O espaço</a><a href="#constelacao" onClick={()=>setMenuOpen(false)}>Constelação</a><a href="#tiragem" onClick={()=>setMenuOpen(false)}>Sua carta</a>
-        <a className="nav-cta" href="#tiragem" onClick={()=>setMenuOpen(false)}>Fazer uma tiragem <ArrowRight size={15}/></a>
-      </nav>
+    <header className="lume-masthead">
+      <div className="nav-wrap lume-nav">
+        <a className="brand" href="#inicio" aria-label="Lume, início" onClick={()=>setMenuOpen(false)}><span className="brand-mark" aria-hidden="true">✦</span><span>lume<small>tarot & autoconhecimento</small></span></a>
+        <button type="button" className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} onKeyDown={event=>{if(event.key==='Escape')setMenuOpen(false)}} aria-label={menuOpen?'Fechar menu':'Abrir menu'} aria-expanded={menuOpen} aria-controls="lume-nav-links">{menuOpen?<X/>:<Menu/>}</button>
+        <nav id="lume-nav-links" aria-label="Navegação principal" className={menuOpen?'nav-links open':'nav-links'} onKeyDown={event=>{if(event.key==='Escape'&&menuOpen){setMenuOpen(false);document.querySelector('.lume-nav .menu-toggle')?.focus()}}}>
+          <a href="#sobre" onClick={()=>setMenuOpen(false)}>Sobre o Lume</a>
+          <a href="#constelacao" onClick={()=>setMenuOpen(false)}>Constelação</a>
+          <a className="nav-cta" href="#tiragem" onClick={()=>setMenuOpen(false)}>Fazer uma tiragem <ArrowRight size={16} aria-hidden="true"/></a>
+        </nav>
+      </div>
     </header>
 
     <main id="inicio">
-      <section className="hero">
-        <div className="hero-copy">
-          <div className="eyebrow"><span/> UM ENCONTRO COM O AGORA</div>
-          <h1>Às vezes, tudo o que a gente precisa é <em>olhar por outro ângulo.</em></h1>
-          <p>Uma pausa no meio do caminho. Uma pergunta que talvez estivesse guardada. Um convite para se ouvir com um pouco mais de carinho.</p>
-          <a className="primary-button" href="#tiragem">Encontrar minha carta <ArrowRight size={17}/></a>
-          <div className="hero-note"><span className="note-line"/>Uma experiência de reflexão, feita no seu tempo.</div>
+      <section className="lume-cover" aria-labelledby="lume-title">
+        <div className="lume-cover-inner">
+          <div className="lume-cover-copy">
+            <p className="lume-label"><span aria-hidden="true"/> Tarot para o presente</p>
+            <h1 id="lume-title">Uma pausa para <em>se ouvir.</em></h1>
+            <p className="lume-cover-description">Escolha suas cartas e encontre perguntas para olhar de outro jeito para o que você está vivendo.</p>
+            <div className="lume-actions">
+              <a className="lume-primary" href="#tiragem">Começar tiragem <ArrowRight size={18} aria-hidden="true"/></a>
+              <a className="lume-secondary" href="#constelacao">Explorar Constelação <ArrowDown size={16} aria-hidden="true"/></a>
+            </div>
+            <p className="lume-cover-note">Um exercício de reflexão, não de previsão.</p>
+          </div>
+          <figure className="lume-cover-figure" aria-hidden="true">
+            <img src={lumeCover} alt="" width="600" height="480" fetchPriority="high"/>
+            <figcaption><span>XVII</span> A Estrela</figcaption>
+          </figure>
         </div>
-        <div className="hero-art" aria-label="Ilustração abstrata de uma carta de tarot">
-          <div className="orbit orbit-one"/><div className="orbit orbit-two"/>
-          <div className="sun-disc"><span>✳</span></div>
-          <div className="hero-card card-back"><div className="card-inner"><div className="card-corner">✦</div><div className="card-moon">☾</div><div className="card-flower">✺</div><div className="card-corner bottom">✦</div></div></div>
-          <div className="art-caption"><span>XXI</span> O caminho também é chegada</div>
-          <div className="floating-leaf leaf-a">✳</div><div className="floating-leaf leaf-b">✧</div>
-        </div>
-        <div className="hero-bottom"><span>01 — INTENÇÃO</span><span>02 — ESCUTA</span><span>03 — DESCOBERTA</span></div>
       </section>
 
-      <section className="intro-section" id="sobre">
-        <div className="section-kicker">UM POUCO SOBRE ESTE ESPAÇO <span>✳</span></div>
-        <div className="intro-grid"><h2>Não é sobre prever o futuro. É sobre <em>conversar com o presente.</em></h2><div className="intro-text"><p>O tarot pode ser um espelho simbólico: suas imagens e histórias ajudam a abrir perguntas, perceber sentimentos e explorar possibilidades.</p><p>Aqui, cada carta é um ponto de partida para a reflexão — não uma sentença, nem uma promessa sobre o que vai acontecer.</p><a href="#como-funciona" className="text-link">Conheça a proposta <ArrowDown size={15}/></a></div></div>
-      </section>
-
-      <section className="how-section" id="como-funciona">
-        <div className="how-heading"><div><div className="section-kicker light">SIMPLES ASSIM <span>✳</span></div><h2>Um instante.<br/><em>Uma nova perspectiva.</em></h2></div><p>Não precisa saber nada sobre tarot. Só chegar como você está.</p></div>
-        <div className="steps">
-          <article><span className="step-no">01</span><div className="step-icon"><MoonStar/></div><h3>Respire</h3><p>Encontre um lugar tranquilo e pense no momento que está vivendo.</p></article>
-          <article><span className="step-no">02</span><div className="step-icon"><Sparkles/></div><h3>Escolha</h3><p>Com sua intenção em mente, escolha pessoalmente as cartas no deck virado.</p></article>
-          <article><span className="step-no">03</span><div className="step-icon"><Sun/></div><h3>Reflita</h3><p>Leia a mensagem, acolha o que fizer sentido e leve sua reflexão com você.</p></article>
+      <section className="lume-about" id="sobre" aria-labelledby="lume-about-title">
+        <div className="lume-about-lead">
+          <p className="lume-label"><span aria-hidden="true"/> O espaço</p>
+          <h2 id="lume-about-title">As cartas abrem perguntas. <em>As respostas são suas.</em></h2>
+          <p>Você não precisa conhecer tarot para começar. Escolha o que quer observar e leve da leitura só o que fizer sentido para você.</p>
+        </div>
+        <div className="lume-method" id="como-funciona">
+          <h3>Como funciona</h3>
+          <ol>
+            <li><span aria-hidden="true">01</span><div><b>Pense em uma intenção</b><p>O que pede sua atenção agora?</p></div></li>
+            <li><span aria-hidden="true">02</span><div><b>Escolha suas cartas</b><p>Faça uma tiragem de uma, três ou cinco cartas.</p></div></li>
+            <li><span aria-hidden="true">03</span><div><b>Leve uma pergunta com você</b><p>Leia as interpretações como pontos de partida.</p></div></li>
+          </ol>
         </div>
       </section>
 

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" fill="none">
+<defs>
+  <pattern id="paper" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".45" fill="#6f4353" opacity=".42"/><circle cx="4" cy="4" r=".3" fill="#4c3b4d" opacity=".45"/></pattern>
+  <pattern id="back" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M5.5 1 10 5.5 5.5 10 1 5.5Z" stroke="#cfa679" opacity=".31" stroke-width=".65"/></pattern>
+  <clipPath id="window"><path d="M217 343V174a82 82 0 0 1 164 0v169Z"/></clipPath>
+  <path id="spark" d="M0-16Q2-2 16 0 2 2 0 16-2 2-16 0-2-2 0-16Z"/>
+</defs>
+<g stroke="#ad8a77">
+  <circle cx="300" cy="235" r="219" opacity=".41"/><circle cx="300" cy="235" r="196" opacity=".38" stroke-dasharray="1 6"/>
+  <path d="M50 235h96m308 0h96M300 5v43m0 385v41" opacity=".65"/>
+  <path d="m119 110 11 11m345 230 9 10m-365 0 11-11m345-230 9-10" opacity=".65"/>
+</g>
+<g fill="#eac18f"><use href="#spark" transform="translate(88 191) scale(.63)"/><use href="#spark" transform="translate(523 156) scale(.72)"/><use href="#spark" transform="translate(487 338) scale(.4)"/><use href="#spark" transform="translate(118 325) scale(.38)"/></g>
+<g transform="rotate(-17 213 245)">
+  <rect x="131" y="104" width="185" height="296" rx="6" fill="#4a334b" stroke="#b58a70"/>
+  <rect x="141" y="114" width="165" height="276" rx="3" fill="url(#back)" stroke="#b58a70"/>
+</g>
+<g transform="rotate(13 398 246)">
+  <rect x="309" y="103" width="179" height="292" rx="6" fill="#513548" stroke="#b58a70"/>
+  <rect x="319" y="113" width="159" height="272" rx="3" fill="url(#back)" stroke="#b58a70"/>
+</g>
+<g transform="rotate(4 301 228)">
+  <rect x="197" y="59" width="213" height="352" rx="8" fill="#100d15" opacity=".46"/>
+  <rect x="193" y="50" width="213" height="352" rx="8" fill="#e9cba4" stroke="#f3dab9"/>
+  <rect x="193" y="50" width="213" height="352" rx="8" fill="url(#paper)"/>
+  <rect x="201" y="58" width="197" height="336" rx="4" stroke="#724c58"/>
+  <text x="299" y="82" text-anchor="middle" font-size="11" letter-spacing="3" font-family="Georgia,serif" fill="#503343">XVII</text>
+  <g clip-path="url(#window)">
+    <path d="M217 343V174a82 82 0 0 1 164 0v169Z" fill="#39273f"/>
+    <path d="m197 308 61-62 31 37 52-71 57 57v79H205Z" fill="#754d60" stroke="#ad7e7b"/>
+    <path d="m204 319 65-38 34 25 51-33 41 25v51H204Z" fill="#a37578" stroke="#c89387"/>
+    <path d="M214 329q29-21 69-13t71-9q15-8 26-8v43H214Z" fill="#cd9c87"/>
+    <path d="M222 330q26-12 64-4t83-11m-117 20q14-5 42-1t50-3" stroke="#57384a" opacity=".75"/>
+    <circle cx="300" cy="191" r="46" stroke="#eac18f" opacity=".5"/><circle cx="300" cy="191" r="36" stroke="#eac18f" opacity=".36" stroke-dasharray="1 3"/>
+    <use href="#spark" transform="translate(300 191) scale(1.95)" fill="#edc48d"/>
+    <use href="#spark" transform="translate(256 158) scale(.41)" fill="#edc48d"/><use href="#spark" transform="translate(344 152) scale(.5)" fill="#edc48d"/><use href="#spark" transform="translate(356 200) scale(.31)" fill="#edc48d"/><use href="#spark" transform="translate(248 207) scale(.3)" fill="#edc48d"/>
+    <circle cx="276" cy="132" r="1.1" fill="#f3dab9"/><circle cx="327" cy="122" r="1.1" fill="#f3dab9"/><circle cx="317" cy="236" r="1.1" fill="#f3dab9"/><circle cx="233" cy="188" r="1.1" fill="#f3dab9"/>
+  </g>
+  <path d="M217 343V174a82 82 0 0 1 164 0v169Z" stroke="#724c58"/>
+  <path d="M218 353h163" stroke="#a17b75"/>
+  <text x="299" y="376" text-anchor="middle" font-size="14" letter-spacing="3" font-family="Georgia,serif" fill="#503343">A ESTRELA</text>
+</g>
+</svg>
