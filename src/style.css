@@ -259,3 +259,37 @@
   .lume-about{grid-template-columns:1fr}
 }
 
+
+.lume-catalog,.lume-faq{color:#332833;max-width:1280px;margin:auto;padding:clamp(42px,6vw,83px) clamp(24px,6vw,84px)}
+.lume-catalog-heading{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:28px}
+.lume-catalog .lume-label,.lume-faq .lume-label{color:#764739;margin-bottom:13px}
+.lume-catalog h2,.lume-faq h2{font:500 clamp(35px,4.5vw,58px)/1.06 'Playfair Display',Georgia,serif;letter-spacing:-.04em;margin:0}
+.lume-catalog-heading>p,.lume-faq details p{color:#5d5157;font-size:15px;line-height:1.6;margin:0;max-width:310px}
+.lume-catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lume-reading-card{background:#fbf7ef;border:1px solid #d9cbd0;padding:clamp(17px,2vw,25px);display:flex;flex-direction:column;align-items:start;gap:9px;min-height:210px}
+.lume-reading-card:hover{background:#f2e6dd;border-color:#a87d85}
+.lume-reading-icon{font:26px Georgia,serif;color:#694357;line-height:1.2}
+.lume-reading-detail{font-size:11px;color:#754858;letter-spacing:.06em}
+.lume-reading-card h3{font:500 25px/1.15 'Playfair Display',Georgia,serif;margin:0}
+.lume-reading-card p{font-size:14px;line-height:1.5;color:#5d5157;margin:0 0 5px}
+.lume-reading-action{margin-top:auto;display:flex;align-items:center;gap:8px;color:#623953;font-size:13px;font-weight:700}
+.lume-reading-card[data-reading="dia"]{background:#38283d;color:#faf1e6;border-color:#38283d}
+.lume-reading-card[data-reading="dia"]:hover{background:#4a3450}
+.lume-reading-card[data-reading="dia"] p{color:#ebdde5}
+.lume-reading-card[data-reading="dia"] :is(.lume-reading-icon,.lume-reading-detail,.lume-reading-action){color:#efd0a4}
+.lume-change-reading{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-size:13px;color:#694357}
+.lume-question,.lume-daily-action{margin:22px auto 0;max-width:520px;text-align:center;font-size:15px;line-height:1.5}
+.lume-question label{display:block;margin:0 0 8px;font-weight:700}
+.lume-question select{width:100%;min-height:44px;color:#332833;background:#fbf7ef;border:1px solid #b39da9;border-radius:0;padding:8px;font:inherit}
+.lume-daily-action p{color:#5d5157;margin:0 0 12px}
+.lume-reflection{font-size:14px;line-height:1.55;padding:14px 16px;margin:9px 0;background:#f7f1e8;border-left:2px solid #94657a;color:#59434e}
+.lume-reflection p{margin:3px 0 0}
+.lume-faq{max-width:920px}
+.lume-faq h2{margin:0 0 23px}
+.lume-faq details{border-top:1px solid #d7c9cf}
+.lume-faq details:last-child{border-bottom:1px solid #d7c9cf}
+.lume-faq summary{cursor:pointer;font-weight:700;min-height:44px;padding:13px 5px}
+.lume-faq details p{max-width:680px;padding:0 5px 15px}
+.lume-catalog a:focus-visible,.lume-faq summary:focus-visible,.lume-question select:focus-visible,.lume-change-reading:focus-visible{outline:2px solid #694357;outline-offset:3px}
+@media(max-width:950px){.lume-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.lume-catalog-heading{display:block}.lume-catalog-heading>p{margin-top:12px}.lume-catalog-grid{grid-template-columns:1fr}.lume-reading-card{min-height:0}.lume-catalog h2 br{display:none}}

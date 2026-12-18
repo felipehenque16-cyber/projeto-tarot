@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { minorCards } from './minorArcana.js';
 import TarotArtwork from './TarotArtwork.jsx';
 import lumeCover from './lume-cover.svg';
+import { readings, questions, dailyCard, shuffledCards } from './readings.js';
 import { ArrowDown, ArrowRight, RotateCcw, Leaf, Menu, X } from 'lucide-react';
 
 const cards = [
@@ -41,6 +42,9 @@ const focusMessages = {
 function App() {
   const [drawn, setDrawn] = useState(null);
   const [spread, setSpread] = useState([]);
+  const [readingId, setReadingId] = useState('livre');
+  const [guidedQuestion, setGuidedQuestion] = useState('');
+  const activeReading = readings.find(item => item.id === readingId);
   const [mode, setMode] = useState('single');
   const [focus, setFocus] = useState('autoconhecimento');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -84,8 +88,30 @@ function App() {
       : [...current, relation]);
     setConstellationResult(false);
   };
+  const clearReading = () => {
+    setDrawn(null);
+    setSpread([]);
+    setDeckPool([]);
+    setSelectedCards([]);
+  };
+  const chooseReading = (reading) => {
+    setReadingId(reading.id);
+    setGuidedQuestion(reading.questions?.[0] ?? '');
+    setMode(reading.mode);
+    setFocus(reading.focus);
+    clearReading();
+    document.getElementById('tiragem')?.focus({preventScroll:true});
+  };
+  const scrollToResult = () => window.setTimeout(() => {
+    document.getElementById('reading')?.focus({preventScroll:true});
+    document.getElementById('reading')?.scrollIntoView({block:'start'});
+  }, 150);
+  const showDailyCard = () => {
+    setDrawn(dailyCard(fullDeck));
+    scrollToResult();
+  };
   const startDeck = () => {
-    const shuffled = [...fullDeck].sort(() => Math.random() - 0.5);
+    const shuffled = shuffledCards(fullDeck);
     setDeckPool(shuffled);
     setSelectedCards([]);
     setDrawn(null);
@@ -100,7 +126,7 @@ function App() {
       if (target === 1) setDrawn(card);
       else setSpread(next);
       setDeckPool([]);
-      window.setTimeout(() => document.getElementById('reading')?.scrollIntoView({behavior:'smooth',block:'start'}), 150);
+      scrollToResult();
     }
   };
 
@@ -110,9 +136,9 @@ function App() {
         <a className="brand" href="#inicio" aria-label="Lume, início" onClick={()=>setMenuOpen(false)}><span className="brand-mark" aria-hidden="true">✦</span><span>lume<small>tarot & autoconhecimento</small></span></a>
         <button type="button" className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} onKeyDown={event=>{if(event.key==='Escape')setMenuOpen(false)}} aria-label={menuOpen?'Fechar menu':'Abrir menu'} aria-expanded={menuOpen} aria-controls="lume-nav-links">{menuOpen?<X/>:<Menu/>}</button>
         <nav id="lume-nav-links" aria-label="Navegação principal" className={menuOpen?'nav-links open':'nav-links'} onKeyDown={event=>{if(event.key==='Escape'&&menuOpen){setMenuOpen(false);document.querySelector('.lume-nav .menu-toggle')?.focus()}}}>
-          <a href="#sobre" onClick={()=>setMenuOpen(false)}>Sobre o Lume</a>
+          <a href="#leituras" onClick={()=>setMenuOpen(false)}>Leituras</a>
           <a href="#constelacao" onClick={()=>setMenuOpen(false)}>Constelação</a>
-          <a className="nav-cta" href="#tiragem" onClick={()=>setMenuOpen(false)}>Fazer uma tiragem <ArrowRight size={16} aria-hidden="true"/></a>
+          <a className="nav-cta" href="#leituras" onClick={()=>setMenuOpen(false)}>Fazer uma tiragem <ArrowRight size={16} aria-hidden="true"/></a>
         </nav>
       </div>
     </header>
@@ -125,7 +151,7 @@ function App() {
             <h1 id="lume-title">Uma pausa para <em>se ouvir.</em></h1>
             <p className="lume-cover-description">Escolha suas cartas e encontre perguntas para olhar de outro jeito para o que você está vivendo.</p>
             <div className="lume-actions">
-              <a className="lume-primary" href="#tiragem">Começar tiragem <ArrowRight size={18} aria-hidden="true"/></a>
+              <a className="lume-primary" href="#leituras">Escolher uma leitura <ArrowRight size={18} aria-hidden="true"/></a>
               <a className="lume-secondary" href="#constelacao">Explorar Constelação <ArrowDown size={16} aria-hidden="true"/></a>
             </div>
             <p className="lume-cover-note">Um exercício de reflexão, não de previsão.</p>
@@ -134,6 +160,22 @@ function App() {
             <img src={lumeCover} alt="" width="600" height="480" fetchPriority="high"/>
             <figcaption><span>XVII</span> A Estrela</figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section className="lume-catalog" id="leituras" aria-labelledby="lume-catalog-title">
+        <div className="lume-catalog-heading">
+          <div><p className="lume-label"><span aria-hidden="true"/> O baralho do Lume</p><h2 id="lume-catalog-title">Qual leitura combina<br/> com o seu momento?</h2></div>
+          <p>Da pausa rápida à tiragem mais completa. Escolha por onde começar, sem conta e sem pressa.</p>
+        </div>
+        <div className="lume-catalog-grid">
+          {readings.map(reading => <a key={reading.id} data-reading={reading.id} href="#tiragem" className="lume-reading-card" onClick={()=>chooseReading(reading)}>
+            <span className="lume-reading-icon" aria-hidden="true">{reading.icon}</span>
+            <span className="lume-reading-detail">{reading.detail}</span>
+            <h3>{reading.name}</h3>
+            <p>{reading.summary}</p>
+            <span className="lume-reading-action">Escolher leitura <ArrowRight size={16} aria-hidden="true"/></span>
+          </a>)}
         </div>
       </section>
 
@@ -240,14 +282,28 @@ function App() {
         <p className="constellation-footnote">Seu nome e data de nascimento servem apenas para personalizar a experiência; não determinam sua personalidade nem revelam fatos sobre sua família. As reflexões são simbólicas e não substituem acompanhamento psicológico ou terapêutico. Os dados não são enviados a um servidor nem salvos após atualizar a página.</p>
       </section>
 
-      <section className="reading-section" id="tiragem">
-        <div className="reading-heading"><div className="section-kicker"><span/> SEU MOMENTO, SUA PERGUNTA</div><h2>O que merece sua <em>atenção hoje?</em></h2><p>Feche os olhos por alguns segundos. Pense em algo que gostaria de compreender melhor.</p></div>
-        <div className="reading-choices">
+      <section className="reading-section" id="tiragem" tabIndex={-1} aria-labelledby="tiragem-titulo">
+        <div className="reading-heading">
+          <div className="section-kicker"><span/> SEU MOMENTO, SUA PERGUNTA</div>
+          <h2 id="tiragem-titulo">{activeReading.id==='livre'?<>O que merece sua <em>atenção hoje?</em></>:activeReading.name}</h2>
+          <p>{activeReading.id==='livre'?'Escolha o foco e a quantidade de cartas.':activeReading.prompt||activeReading.summary}</p>
+          <a className="lume-change-reading" href="#leituras">Ver todas as leituras</a>
+        </div>
+        {activeReading.questions&&<div className="lume-question">
+          <label htmlFor="lume-guided-question">Qual pergunta você quer explorar?</label>
+          <select id="lume-guided-question" value={guidedQuestion} onChange={event=>{setGuidedQuestion(event.target.value);clearReading()}}>
+            {activeReading.questions.map(question=><option key={question}>{question}</option>)}
+          </select>
+        </div>}
+        {activeReading.id==='livre'&&        <div className="reading-choices">
           <div className="choice-label">ESCOLHA O FOCO DA SUA REFLEXÃO</div>
           <div className="topic-options">{[['autoconhecimento','Olhar para mim'],['amor','Amor e relações'],['trabalho','Trabalho e caminhos'],['decisoes','Escolhas e mudanças']].map(([v,l])=><button key={v} className={focus===v?'topic-option selected':'topic-option'} onClick={()=>{setFocus(v);setDrawn(null);setSpread([]);setDeckPool([]);setSelectedCards([])}}>{l}</button>)}</div>
           <div className="mode-options"><button className={mode==='single'?'mode-option selected':'mode-option'} onClick={()=>{setMode('single');setDrawn(null);setSpread([]);setDeckPool([]);setSelectedCards([])}}>Uma carta<small>um olhar para o agora</small></button><button className={mode==='three'?'mode-option selected':'mode-option'} onClick={()=>{setMode('three');setDrawn(null);setSpread([]);setDeckPool([]);setSelectedCards([])}}>Três cartas<small>passado · presente · possibilidades</small></button><button className={mode==='five'?'mode-option selected':'mode-option'} onClick={()=>{setMode('five');setDrawn(null);setSpread([]);setDeckPool([]);setSelectedCards([])}}>Cinco cartas<small>uma visão mais ampla do momento</small></button></div>
-        </div>
-        <div className="draw-area deck-draw-area">
+        </div>}
+        {activeReading.id==='dia' ? <div className="lume-daily-action">
+          <p>Uma carta para a data de hoje, no horário do seu aparelho.</p>
+          {!drawn&&<button type="button" className="primary-button" onClick={showDailyCard}>Revelar carta do dia <ArrowRight size={17} aria-hidden="true"/></button>}
+        </div> : <div className="draw-area deck-draw-area">
           <div className="draw-instruction"><span className="tiny-star">✳</span><h3>{drawn||spread.length?'Sua tiragem está pronta.':deckPool.length?'Escolha suas cartas.':'O deck está esperando por você.'}</h3><p>{drawn||spread.length?'As cartas que você escolheu estão reveladas abaixo.':'O deck completo está virado para baixo. Clique nas cartas que deseja revelar.'}</p>
             {!deckPool.length&&<button className="primary-button" onClick={startDeck}>{drawn||spread.length?'Fazer nova tiragem':'Abrir o deck'} <ArrowRight size={17}/></button>}
             {deckPool.length>0&&<div className="deck-progress">Você escolheu {selectedCards.length} de {mode==='single'?1:mode==='three'?3:5} cartas</div>}
@@ -261,19 +317,27 @@ function App() {
               </button>;
             })}
           </div>}
-        </div>
-        {spread.length>=3&&<div className="result spread-result" id="reading">
+        </div>}
+        {spread.length>=3&&<div className="result spread-result" id="reading" tabIndex={-1}>
           <div className="result-top"><span>SUA TIRAGEM • {spread.length} CARTAS</span><span className="result-tag">FOCO: {focus.toUpperCase()}</span></div>
           <div className="focus-lens"><b>OLHAR PELO SEU FOCO</b><p>{focusMessages[focus]}</p></div>
-          <div className={spread.length===5?"spread-grid spread-five":"spread-grid"}>{spread.map((card,i)=><article className="spread-card" key={card.name} style={{animationDelay:(i*180)+'ms'}}><div className="spread-position">{(spread.length===5?['01 — CONTEXTO','02 — DESAFIO','03 — O QUE AJUDA','04 — O QUE OBSERVAR','05 — CAMINHO POSSÍVEL']:['01 — PASSADO','02 — PRESENTE','03 — POSSIBILIDADES'])[i]}</div><div className="mini-card"><TarotArtwork card={card} compact /></div><h3>{card.name}</h3><span className="spread-keyword">{card.keyword}</span><p>{card.meaning}</p><blockquote>“{card.reflection}”</blockquote><div className="spread-advice"><b>Um convite</b><p>{card.advice}</p></div></article>)}</div>
+          <div className={spread.length===5?"spread-grid spread-five":"spread-grid"}>{spread.map((card,i)=><article className="spread-card" key={card.name} style={{animationDelay:(i*180)+'ms'}}><div className="spread-position">{(activeReading.positions?.map((position,index)=>`0${index+1} · ${position}`) ?? (spread.length===5?['01 — CONTEXTO','02 — DESAFIO','03 — O QUE AJUDA','04 — O QUE OBSERVAR','05 — CAMINHO POSSÍVEL']:['01 — PASSADO','02 — PRESENTE','03 — POSSIBILIDADES']))[i]}</div><div className="mini-card"><TarotArtwork card={card} compact /></div><h3>{card.name}</h3><span className="spread-keyword">{card.keyword}</span><p>{card.meaning}</p><blockquote>“{card.reflection}”</blockquote><div className="spread-advice"><b>Um convite</b><p>{card.advice}</p></div></article>)}</div>
           <div className="spread-synthesis"><span>OLHANDO PARA O CONJUNTO</span><p>Que relação você percebe entre {spread.map((card,i)=><strong key={card.name}>{i>0?', ':''}{card.keyword.toLowerCase()}</strong>)}? A conexão que você faz entre essas imagens também faz parte da leitura.</p></div>
+          {activeReading.close&&<p className="lume-reflection">{activeReading.close}</p>}
           <p className="result-disclaimer">Uma leitura simbólica para refletir sobre {focus==='amor'?'amor e relações':focus==='trabalho'?'trabalho e caminhos':focus==='decisoes'?'escolhas e mudanças':'autoconhecimento'}. As cartas não determinam o futuro.</p>
         </div>}
-        {drawn&&<div className="result" id="reading">
+        {drawn&&<div className="result" id="reading" tabIndex={-1}>
           <div className="result-top"><span>SUA CARTA • {drawn.number} · FOCO: {focus.toUpperCase()}</span><span className="result-tag">{drawn.arcana === 'menores' ? 'ARCANOS MENORES' : 'ARCANOS MAIORES'}</span></div>
           <div className="result-content"><div className="result-symbol"><TarotArtwork card={drawn} /></div><div className="result-copy"><div className="section-kicker">UMA MENSAGEM PARA REFLETIR</div><h2>{drawn.name}</h2><h4>{drawn.keyword}</h4><div className="focus-lens"><b>OLHAR PELO SEU FOCO</b><p>{focusMessages[focus]}</p></div><p>{drawn.meaning}</p><blockquote>“{drawn.reflection}”</blockquote><div className="advice"><Leaf size={17}/><div><b>Um convite para hoje</b><p>{drawn.advice}</p></div></div></div></div>
+          {(guidedQuestion||activeReading.close)&&<div className="lume-reflection">{guidedQuestion&&<b>{guidedQuestion}</b>}{activeReading.close&&<p>{activeReading.close}</p>}</div>}
           <p className="result-disclaimer">Esta leitura é um exercício simbólico de autoconhecimento. Use sua própria percepção para construir seus caminhos.</p>
         </div>}
+      </section>
+
+      <section className="lume-faq" id="perguntas" aria-labelledby="lume-faq-title">
+        <p className="lume-label"><span aria-hidden="true"/> Antes de escolher</p>
+        <h2 id="lume-faq-title">Dúvidas comuns</h2>
+        {questions.map(([question,answer])=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
       </section>
 
       <section className="closing"><div className="closing-flower">✳</div><p>um lembrete gentil</p><h2>Você não precisa ter todas as respostas <em>agora.</em></h2><span>Às vezes, uma boa pergunta já muda bastante coisa.</span><a href="#tiragem" className="text-link">Voltar para minha carta <ArrowRight size={15}/></a></section>
